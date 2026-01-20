@@ -1,0 +1,298 @@
+MTF CRYPTO SCANNER - PROPRIETARY SOFTWARE LICENSE
+================================================================
+
+Copyright (c) 2025. All Rights Reserved.
+
+IMPORTANT - READ CAREFULLY: This License Agreement ("Agreement") is a legal 
+agreement between you (either an individual or a single entity) and the 
+copyright holder ("Licensor") for the MTF Crypto Scanner software product, 
+which includes computer software and may include associated media, printed 
+materials, and online or electronic documentation ("Software").
+
+BY INSTALLING, COPYING, OR OTHERWISE USING THE SOFTWARE, YOU AGREE TO BE 
+BOUND BY THE TERMS OF THIS AGREEMENT. IF YOU DO NOT AGREE TO THE TERMS OF 
+THIS AGREEMENT, DO NOT INSTALL OR USE THE SOFTWARE.
+
+================================================================
+1. GRANT OF LICENSE
+================================================================
+
+Subject to the terms and conditions of this Agreement, Licensor grants you 
+a limited, non-exclusive, non-transferable, revocable license to:
+
+  a) Install and use the Software on devices you own or control for your 
+     personal or internal business purposes only.
+  
+  b) Use the Software for cryptocurrency market analysis and trading signal 
+     generation as intended by the Software's design.
+
+This license does NOT grant you any rights to:
+  - Distribute, sell, lease, rent, or sublicense the Software
+  - Modify, adapt, translate, or create derivative works
+  - Reverse engineer, decompile, or disassemble the Software
+  - Remove or alter any proprietary notices or labels
+  - Use the Software for any commercial purposes without explicit permission
+
+================================================================
+2. INTELLECTUAL PROPERTY RIGHTS
+================================================================
+
+The Software is licensed, not sold. This Agreement does not transfer to you 
+any ownership rights in the Software. All rights, title, and interest in and 
+to the Software, including all intellectual property rights therein, are and 
+shall remain the exclusive property of the Licensor.
+
+This includes, but is not limited to:
+  - Source code and object code
+  - Algorithms and methodologies
+  - Multi-timeframe (MTF) scoring engine and analysis system
+  - User interface and design elements
+  - Documentation and related materials
+  - Trade names, trademarks, and service marks
+
+================================================================
+3. RESTRICTIONS
+================================================================
+
+You may NOT:
+
+  a) REVERSE ENGINEERING: Reverse engineer, decompile, disassemble, or 
+     otherwise attempt to derive the source code of the Software, except 
+     and only to the extent that such activity is expressly permitted by 
+     applicable law notwithstanding this limitation.
+
+  b) MODIFICATION: Modify, adapt, alter, translate, or create derivative 
+     works of the Software.
+
+  c) DISTRIBUTION: Distribute, sublicense, rent, lease, lend, or transfer 
+     the Software or any portion thereof to any third party.
+
+  d) COMMERCIAL USE: Use the Software to provide services to third parties 
+     or as part of a commercial product or service without explicit written 
+     permission from the Licensor.
+
+  e) COPYING: Make copies of the Software except for one backup copy for 
+     archival purposes only.
+
+  f) CIRCUMVENTION: Remove, obscure, or alter any proprietary rights notices 
+     (including copyright and trademark notices) contained in or on the 
+     Software.
+
+  g) UNAUTHORIZED ACCESS: Attempt to bypass, disable, or circumvent any 
+     license keys, activation mechanisms, or other security features of 
+     the Software.
+
+  h) COMPETITIVE USE: Use the Software to develop competing products or 
+     services.
+
+================================================================
+4. CONFIDENTIALITY
+================================================================
+
+You acknowledge that the Software contains proprietary and confidential 
+information, including trade secrets, that are the exclusive property of 
+the Licensor. You agree to:
+
+  a) Maintain the confidentiality of all proprietary aspects of the Software
+  b) Not disclose any portion of the Software to any third party
+  c) Use the Software only as permitted under this Agreement
+  d) Take reasonable precautions to prevent unauthorized access
+
+================================================================
+5. DATA AND PRIVACY
+================================================================
+
+The Software may:
+  a) Access cryptocurrency market data from third-party exchanges
+  b) Store configuration and analysis data locally on your device
+  c) Require API keys for exchange connectivity (which you provide)
+
+The Licensor:
+  - Does NOT collect, store, or transmit your personal trading data
+  - Does NOT have access to your exchange accounts or API keys
+  - Does NOT guarantee the accuracy or completeness of market data
+  - Is NOT responsible for third-party data providers or exchanges
+
+You are responsible for:
+  - Securing your own API keys and credentials
+  - Complying with exchange terms of service
+  - Ensuring proper data security on your devices
+
+================================================================
+6. UPDATES AND SUPPORT
+================================================================
+
+The Licensor may, at its sole discretion, provide updates, upgrades, bug 
+fixes, or new versions of the Software. Such updates are governed by this 
+Agreement unless accompanied by a separate license agreement.
+
+Support services, if any, are provided at the sole discretion of the 
+Licensor and may be subject to separate terms and fees.
+
+================================================================
+7. TERM AND TERMINATION
+================================================================
+
+This Agreement is effective until terminated. Your rights under this 
+Agreement will terminate automatically without notice if you fail to 
+comply with any term of this Agreement.
+
+Upon termination, you must:
+  a) Immediately cease all use of the Software
+  b) Destroy all copies of the Software in your possession
+  c) Certify in writing that all copies have been destroyed
+
+Sections 2, 3, 4, 8, 9, 10, and 11 shall survive termination.
+
+================================================================
+8. DISCLAIMER OF WARRANTIES
+================================================================
+
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTY OF 
+ANY KIND. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE LICENSOR 
+DISCLAIMS ALL WARRANTIES, WHETHER EXPRESS, IMPLIED, OR STATUTORY, INCLUDING 
+BUT NOT LIMITED TO:
+
+  - IMPLIED WARRANTIES OF MERCHANTABILITY
+  - FITNESS FOR A PARTICULAR PURPOSE
+  - NON-INFRINGEMENT
+  - ACCURACY, COMPLETENESS, OR RELIABILITY OF DATA
+  - UNINTERRUPTED OR ERROR-FREE OPERATION
+  - RESULTS OBTAINED FROM USE OF THE SOFTWARE
+
+CRYPTOCURRENCY TRADING INVOLVES SUBSTANTIAL RISK OF LOSS. THE SOFTWARE IS 
+AN ANALYTICAL TOOL ONLY AND DOES NOT GUARANTEE TRADING SUCCESS OR PROFITS. 
+THE LICENSOR MAKES NO REPRESENTATIONS OR WARRANTIES REGARDING TRADING 
+OUTCOMES.
+
+================================================================
+9. LIMITATION OF LIABILITY
+================================================================
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE 
+LICENSOR BE LIABLE FOR ANY:
+
+  a) INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES
+  b) LOSS OF PROFITS, REVENUE, DATA, OR USE
+  c) TRADING LOSSES OR INVESTMENT LOSSES
+  d) BUSINESS INTERRUPTION
+  e) COST OF SUBSTITUTE GOODS OR SERVICES
+
+ARISING OUT OF OR RELATED TO THIS AGREEMENT OR THE USE OR INABILITY TO USE 
+THE SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGES.
+
+IN NO EVENT SHALL THE LICENSOR'S TOTAL AGGREGATE LIABILITY EXCEED THE 
+AMOUNT PAID BY YOU FOR THE SOFTWARE, IF ANY.
+
+SOME JURISDICTIONS DO NOT ALLOW THE LIMITATION OR EXCLUSION OF LIABILITY 
+FOR INCIDENTAL OR CONSEQUENTIAL DAMAGES, SO THE ABOVE LIMITATION MAY NOT 
+APPLY TO YOU.
+
+================================================================
+10. TRADING RISK ACKNOWLEDGMENT
+================================================================
+
+YOU EXPRESSLY ACKNOWLEDGE AND AGREE THAT:
+
+  a) Cryptocurrency trading carries substantial risk and is not suitable 
+     for all investors.
+
+  b) The Software provides analysis and signals for educational and 
+     informational purposes only.
+
+  c) The Software is NOT financial advice, investment advice, or trading 
+     advice.
+
+  d) You are solely responsible for all trading decisions and outcomes.
+
+  e) Past performance does not guarantee future results.
+
+  f) You should consult with qualified financial advisors before trading.
+
+  g) You may lose some or all of your invested capital.
+
+  h) The Licensor is NOT a financial advisor, broker, or investment advisor.
+
+================================================================
+11. GENERAL PROVISIONS
+================================================================
+
+11.1 ENTIRE AGREEMENT
+This Agreement constitutes the entire agreement between you and the Licensor 
+regarding the Software and supersedes all prior agreements and understandings.
+
+11.2 AMENDMENTS
+The Licensor reserves the right to modify this Agreement at any time. 
+Continued use of the Software after such modifications constitutes acceptance 
+of the modified terms.
+
+11.3 SEVERABILITY
+If any provision of this Agreement is held to be unenforceable, such 
+provision shall be reformed only to the extent necessary to make it 
+enforceable, and the remaining provisions shall remain in full force.
+
+11.4 WAIVER
+Failure to enforce any provision of this Agreement shall not constitute a 
+waiver of that or any other provision.
+
+11.5 GOVERNING LAW
+This Agreement shall be governed by and construed in accordance with the 
+laws of [YOUR JURISDICTION], without regard to its conflict of law provisions.
+
+11.6 DISPUTE RESOLUTION
+Any disputes arising under this Agreement shall be resolved through binding 
+arbitration in accordance with the rules of [ARBITRATION BODY], except that 
+the Licensor may seek injunctive relief in any court of competent jurisdiction.
+
+11.7 ATTORNEY'S FEES
+In the event of any legal action to enforce this Agreement, the prevailing 
+party shall be entitled to recover reasonable attorney's fees and costs.
+
+11.8 EXPORT COMPLIANCE
+You agree to comply with all applicable export and import laws and regulations. 
+You will not export, re-export, or transfer the Software to any prohibited 
+country, entity, or person.
+
+11.9 U.S. GOVERNMENT RIGHTS
+If you are a U.S. Government entity, the Software is provided with 
+"RESTRICTED RIGHTS" as defined in applicable regulations.
+
+11.10 INDEPENDENT CONTRACTORS
+The parties are independent contractors. This Agreement does not create a 
+partnership, franchise, joint venture, agency, or employment relationship.
+
+================================================================
+12. CONTACT INFORMATION
+================================================================
+
+For questions regarding this Agreement or the Software, please contact:
+
+Email: [YOUR EMAIL]
+Website: [YOUR WEBSITE]
+
+================================================================
+13. ACKNOWLEDGMENT
+================================================================
+
+BY INSTALLING OR USING THE SOFTWARE, YOU ACKNOWLEDGE THAT YOU HAVE READ 
+THIS AGREEMENT, UNDERSTAND IT, AND AGREE TO BE BOUND BY ITS TERMS AND 
+CONDITIONS.
+
+YOU FURTHER ACKNOWLEDGE THAT THIS AGREEMENT IS THE COMPLETE AND EXCLUSIVE 
+STATEMENT OF THE AGREEMENT BETWEEN YOU AND THE LICENSOR AND SUPERSEDES ANY 
+PROPOSAL OR PRIOR AGREEMENT, ORAL OR WRITTEN, AND ANY OTHER COMMUNICATIONS 
+RELATING TO THE SUBJECT MATTER OF THIS AGREEMENT.
+
+================================================================
+
+MTF Crypto Scanner - Proprietary Software
+Copyright (c) 2025. All Rights Reserved.
+
+This software is protected by copyright law and international treaties. 
+Unauthorized reproduction or distribution of this software, or any portion 
+of it, may result in severe civil and criminal penalties, and will be 
+prosecuted to the maximum extent possible under the law.
+
+================================================================
+END OF LICENSE AGREEMENT
+================================================================

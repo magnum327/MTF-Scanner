@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MTF Crypto Scanner v4.1</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
+        * { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+        body { margin: 0; padding: 0; overflow-x: hidden; }
+        .gradient-bg { background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%); }
+        .glass-effect { background: rgba(30, 41, 59, 0.5); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+        .neon-border { box-shadow: 0 0 20px rgba(59, 130, 246, 0.3); }
+        .rank-badge { background: linear-gradient(135deg, #3b82f6, #06b6d4); box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4); }
+        tr:hover { background: rgba(59, 130, 246, 0.05); transition: background 0.2s; }
+        .btn-primary { background: linear-gradient(135deg, #3b82f6, #06b6d4); transition: all 0.3s; }
+        .btn-primary:hover { background: linear-gradient(135deg, #2563eb, #0891b2); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4); }
+        .filter-active { background: #3b82f6 !important; border-color: #60a5fa !important; color: white !important; }
+        .scrollbar-thin::-webkit-scrollbar { width: 8px; height: 8px; }
+        .scrollbar-thin::-webkit-scrollbar-track { background: #1e293b; border-radius: 4px; }
+        .scrollbar-thin::-webkit-scrollbar-thumb { background: #475569; border-radius: 4px; }
+        .scrollbar-thin::-webkit-scrollbar-thumb:hover { background: #64748b; }
+        .positive-change { color: #10b981; }
+        .negative-change { color: #ef4444; }
+        .market-card { cursor: pointer; transition: all 0.2s; }
+        .market-card:hover { transform: scale(1.02); }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen text-white">
+    
+    <div class="p-6 pb-4">
+        <div class="flex items-center justify-between mb-4">
+            <div>
+                <h1 class="text-3xl font-bold bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                    MTF CRYPTO SCANNER v4.1
+                </h1>
+                <p class="text-slate-400 text-sm mt-1">Dual System Architecture • Time Filter • Trade Journal</p>
+            </div>
+            <div class="flex gap-3">
+                <button onclick="openJournal()" class="px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-lg flex items-center gap-2 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    Trade Journal
+                </button>
+                <button onclick="openSettings()" class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-lg flex items-center gap-2 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                    Settings
+                </button>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-4 mb-4">
+            <div class="market-card glass-effect border border-blue-500/20 rounded-xl p-4 hover:border-blue-500/40 transition-colors" onclick="showMarketMenu(event, 'BTC/USDT')">
+                <div class="text-xs text-blue-400 mb-1">BTC</div>
+                <div class="text-2xl font-bold" id="btc-price">Loading...</div>
+                <div class="text-sm flex items-center gap-1 mt-1" id="btc-change-container">
+                    <svg class="w-3 h-3" id="btc-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    <span id="btc-change">--%</span>
+                </div>
+            </div>
+            <div class="market-card glass-effect border border-purple-500/20 rounded-xl p-4 hover:border-purple-500/40 transition-colors" onclick="showMarketMenu(event, 'ETH/USDT')">
+                <div class="text-xs text-purple-400 mb-1">ETH</div>
+                <div class="text-2xl font-bold" id="eth-price">Loading...</div>
+                <div class="text-sm flex items-center gap-1 mt-1" id="eth-change-container">
+                    <svg class="w-3 h-3" id="eth-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    <span id="eth-change">--%</span>
+                </div>
+            </div>
+            <div class="market-card glass-effect border border-cyan-500/20 rounded-xl p-4 hover:border-cyan-500/40 transition-colors" onclick="showMarketMenu(event, 'SOL/USDT')">
+                <div class="text-xs text-cyan-400 mb-1">SOL</div>
+                <div class="text-2xl font-bold" id="sol-price">Loading...</div>
+                <div class="text-sm flex items-center gap-1 mt-1" id="sol-change-container">
+                    <svg class="w-3 h-3" id="sol-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path></svg>
+                    <span id="sol-change">--%</span>
+                </div>
+            </div>
+            <div class="glass-effect border border-slate-600/30 rounded-xl p-4">
+                <div class="text-xs text-slate-400 mb-1">BTC Dominance</div>
+                <div class="text-2xl font-bold" id="btc-dom">Loading...</div>
+                <div class="text-sm mt-1" id="btc-dom-status">
+                    <span class="text-amber-400">Calculating...</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="glass-effect border border-slate-700/50 rounded-xl p-3 mb-4" id="time-filter-banner">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <svg class="w-5 h-5 text-green-400" id="time-status-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    <div>
+                        <div class="text-sm font-semibold text-white" id="time-status-text">Checking trading conditions...</div>
+                        <div class="text-xs text-slate-400" id="time-status-details">Initializing time filter...</div>
+                    </div>
+                </div>
+                <button onclick="checkTradingTime()" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 rounded text-sm transition-colors">Refresh</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="px-6 pb-4">
+        <div class="glass-effect border border-slate-700/50 rounded-xl p-4 mb-4">
+            <div class="flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4 flex-1">
+                    <div>
+                        <label class="text-xs text-slate-400 mb-1 block">EXCHANGE</label>
+                        <select id="source-select" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:border-blue-500 outline-none">
+                            <option value="okx" selected>OKX</option>
+                            <option value="binance">Binance</option>
+                            <option value="bybit">Bybit</option>
+                            <option value="mexc">MEXC</option>
+                            <option value="kraken">Kraken</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400 mb-1 block">MIN SCORE</label>
+                        <select id="min-score-select" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:border-blue-500 outline-none">
+                            <option value="0">0 (All)</option>
+                            <option value="50">50</option>
+                            <option value="60" selected>60</option>
+                            <option value="70">70</option>
+                            <option value="80">80</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-xs text-slate-400 mb-1 block">WORKERS</label>
+                        <select id="workers-select" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:border-blue-500 outline-none">
+                            <option value="5">5</option>
+                            <option value="10" selected>10</option>
+                            <option value="20">20</option>
+                        </select>
+                    </div>
+                    <div class="flex items-center gap-2 mt-5">
+                        <input type="checkbox" id="futures-only" class="w-4 h-4 rounded border-slate-700" checked>
+                        <label for="futures-only" class="text-sm text-slate-300">Futures/Perp Only</label>
+                    </div>
+                    <div class="flex items-center gap-2 mt-5">
+                        <input type="checkbox" id="time-filter-enabled" class="w-4 h-4 rounded border-slate-700" checked onchange="toggleTimeFilter()">
+                        <label for="time-filter-enabled" class="text-sm text-slate-300">Time Filter</label>
+                    </div>
+                    <div class="flex items-center gap-2 mt-5">
+                        <input type="checkbox" id="backtest-enabled" class="w-4 h-4 rounded border-slate-700" onchange="toggleBacktest()">
+                        <label for="backtest-enabled" class="text-sm text-slate-300">Backtest</label>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 mr-4 border-r border-slate-700 pr-4">
+                        <input type="text" id="token-search-input" placeholder="Search (BTC/USDT)" class="bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-sm focus:border-cyan-500 outline-none w-48" onkeypress="if(event.key === 'Enter') searchToken()">
+                        <button onclick="searchToken()" class="px-3 py-2 bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-700 hover:to-blue-700 rounded-lg flex items-center gap-2 transition-colors font-semibold">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                        </button>
+                    </div>
+                    <div class="flex flex-col items-end gap-1">
+                        <div class="w-64 bg-slate-800 rounded-full h-3 overflow-hidden">
+                            <div id="progress-bar" class="h-full w-0 transition-all duration-300 bg-gradient-to-r from-blue-500 to-cyan-500"></div>
+                        </div>
+                        <div class="text-xs text-slate-400" id="progress-text">Ready</div>
+                    </div>
+                    <button onclick="startScan()" id="scan-btn" class="btn-primary px-5 py-2 rounded-lg flex items-center gap-2 font-semibold">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        SCAN ALL
+                    </button>
+                    <button onclick="stopScan()" id="stop-btn" class="px-4 py-2 bg-orange-600 hover:bg-orange-700 rounded-lg flex items-center gap-2 transition-colors opacity-50" disabled>
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><rect x="6" y="6" width="8" height="8" rx="1"></rect></svg>
+                        STOP
+                    </button>
+                </div>
+            </div>
+            <div class="text-right text-xs text-slate-400 mt-2" id="status-text">
+                Ready - Click "SCAN ALL" to start
+            </div>
+        </div>
+
+        <div class="glass-effect border border-slate-700/50 rounded-xl p-4 mb-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <div class="flex items-center gap-1 text-sm text-slate-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"></path></svg>
+                        <span>FILTERS</span>
+                    </div>
+                    <button onclick="toggleFilter('scalp')" id="filter-scalp" class="filter-active px-4 py-2 rounded-lg transition-all border-2">⚡ SCALP</button>
+                    <button onclick="toggleFilter('day')" id="filter-day" class="filter-active px-4 py-2 rounded-lg transition-all border-2">📊 DAY</button>
+                    <button onclick="toggleFilter('swing')" id="filter-swing" class="filter-active px-4 py-2 rounded-lg transition-all border-2">📈 SWING</button>
+                    <div class="h-6 w-px bg-slate-700 mx-2"></div>
+                    <button onclick="selectAllFilters()" class="px-3 py-1 bg-slate-800 hover:bg-slate-700 rounded text-sm transition-colors">✓ All</button>
+                </div>
+                <div class="text-sm text-slate-400">
+                    Showing <span id="signal-count-visible" class="text-blue-400 font-semibold">0</span> of <span id="signal-count-total" class="text-blue-400 font-semibold">0</span> signals
+                </div>
+            </div>
+        </div>
+
+        <div class="flex gap-2 mb-4">
+            <button onclick="switchTab('long')" id="tab-long" class="flex-1 py-3 rounded-xl font-semibold transition-all bg-gradient-to-r from-green-600 to-emerald-600 text-white shadow-lg shadow-green-900/50">🟢 LONG OPPORTUNITIES</button>
+            <button onclick="switchTab('short')" id="tab-short" class="flex-1 py-3 rounded-xl font-semibold transition-all bg-slate-800 text-slate-400 hover:bg-slate-700">🔴 SHORT OPPORTUNITIES</button>
+        </div>
+
+        <div class="glass-effect border border-slate-700/50 rounded-xl overflow-hidden">
+            <div class="overflow-x-auto scrollbar-thin" style="max-height: calc(100vh - 650px);">
+                <table class="w-full" id="signals-table">
+                    <thead class="sticky top-0 z-10">
+                        <tr class="bg-slate-900 border-b border-slate-700">
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-slate-400">RANK</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-slate-400">SYMBOL</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-slate-400">PRICE</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-slate-400">24H%</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-slate-400">SCORE</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-slate-400">TYPE</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-slate-400">ENTRY</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-slate-400">STOP</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-slate-400">TP1</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-slate-400">TP2</th>
+                            <th class="px-4 py-3 text-left text-xs font-semibold text-slate-400">REGIME</th>
+                        </tr>
+                    </thead>
+                    <tbody id="signals-tbody">
+                        <tr><td colspan="11" class="px-4 py-8 text-center text-slate-400">No signals yet. Click SCAN to start analyzing.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <div id="ta-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden overflow-y-auto">
+        <div class="min-h-screen px-4 py-8">
+            <div class="fixed inset-0 transition-opacity" aria-hidden="true" onclick="closeTAModal()"></div>
+            <div class="relative mx-auto max-w-7xl bg-[#0f172a] border border-slate-700 rounded-2xl shadow-2xl">
+                
+                <div class="sticky top-0 z-20 bg-[#0f172a]/98 backdrop-blur-sm border-b border-slate-700 p-6 flex justify-between items-center rounded-t-2xl">
+                    <div>
+                        <div class="flex items-center gap-3">
+                            <h2 class="text-3xl font-bold bg-gradient-to-r from-white to-slate-400 bg-clip-text text-transparent" id="ta-modal-ticker">LOADING...</h2>
+                            <span id="ta-modal-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400">WAITING</span>
+                            <span id="ta-modal-direction" class="px-3 py-1 rounded-full text-xs font-bold"></span>
+                        </div>
+                        <p class="text-slate-400 text-sm mt-1">Comprehensive Technical Analysis • All Indicators • Multi-Timeframe</p>
+                    </div>
+                    <div class="flex items-center gap-6">
+                        <div id="ta-modal-engine-score" class="text-right">
+                            <div class="text-xs text-slate-500">ENGINE SCORE</div>
+                            <div class="text-2xl font-bold text-cyan-400">--</div>
+                        </div>
+                        <div id="ta-modal-ta-score" class="text-right">
+                            <div class="text-xs text-slate-500">TA SCORE</div>
+                            <div class="text-2xl font-bold text-purple-400">--</div>
+                        </div>
+                        <button onclick="closeTAModal()" class="p-2 hover:bg-slate-800 rounded-full transition-colors text-slate-400 hover:text-white">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="ta-modal-content" class="p-6"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="journal-modal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden flex items-center justify-center p-8">
+        <div class="glass-effect border border-slate-700 rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto scrollbar-thin">
+            <div class="sticky top-0 glass-effect border-b border-slate-700 p-6 flex items-center justify-between z-10">
+                <h2 class="text-2xl font-bold text-white">Trade Journal</h2>
+                <button onclick="closeJournal()" class="text-slate-400 hover:text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+            </div>
+            <div id="journal-content" class="p-6">Loading journal data...</div>
+        </div>
+    </div>
+
+    <script>
+        const API_URL = 'http://localhost:8000';
+        let currentTab = 'long';
+        let activeFilters = ['scalp', 'day', 'swing'];
+        let allSignals = [];
+        let isScanning = false;
+        let timeFilterEnabled = true;
+        let backtestEnabled = false;  // DEFAULT: OFF
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const savedTimeFilter = localStorage.getItem('timeFilterEnabled');
+            if (savedTimeFilter !== null) {
+                timeFilterEnabled = savedTimeFilter === 'true';
+                document.getElementById('time-filter-enabled').checked = timeFilterEnabled;
+            }
+            const savedBacktest = localStorage.getItem('backtestEnabled');
+            if (savedBacktest !== null) {
+                backtestEnabled = savedBacktest === 'true';
+            }
+            document.getElementById('backtest-enabled').checked = backtestEnabled;
+            checkTradingTime();
+            updateMarketPrices();
+            setInterval(updateMarketPrices, 30000);
+        });
+
+        // --- CORE FUNCTIONS ---
+        function toggleTimeFilter() {
+            timeFilterEnabled = document.getElementById('time-filter-enabled').checked;
+            localStorage.setItem('timeFilterEnabled', timeFilterEnabled);
+            checkTradingTime();
+        }
+
+        function toggleBacktest() {
+            backtestEnabled = document.getElementById('backtest-enabled').checked;
+            localStorage.setItem('backtestEnabled', backtestEnabled);
+        }
+
+        function stopScan() {
+            isScanning = false;
+            document.getElementById('scan-btn').disabled = false;
+            document.getElementById('scan-btn').classList.remove('opacity-50');
+            document.getElementById('stop-btn').disabled = true;
+            document.getElementById('stop-btn').classList.add('opacity-50');
+            document.getElementById('status-text').textContent = 'Scan stopped by user';
+            document.getElementById('progress-text').textContent = 'Stopped';
+        }
+
+        async function checkTradingTime() {
+            const banner = document.getElementById('time-filter-banner');
+            const icon = document.getElementById('time-status-icon');
+            const text = document.getElementById('time-status-text');
+            const details = document.getElementById('time-status-details');
+
+            if (!timeFilterEnabled) {
+                icon.className = 'w-5 h-5 text-blue-400';
+                text.textContent = '🔵 Time Filter Disabled';
+                details.textContent = 'Scanner will run at any time (use with caution)';
+                banner.className = 'glass-effect border border-blue-500/50 rounded-xl p-3 mb-4';
+                return;
+            }
+
+            try {
+                const response = await fetch(`${API_URL}/time-check`);
+                const data = await response.json();
+                if (data.can_trade) {
+                    icon.className = 'w-5 h-5 text-green-400';
+                    text.textContent = '✅ Good Trading Time';
+                    details.textContent = data.status_string;
+                    banner.className = 'glass-effect border border-green-500/50 rounded-xl p-3 mb-4';
+                } else {
+                    icon.className = 'w-5 h-5 text-orange-400';
+                    text.textContent = '⏸️ Trading Paused';
+                    details.textContent = data.status_string;
+                    banner.className = 'glass-effect border border-orange-500/50 rounded-xl p-3 mb-4';
+                }
+            } catch (error) { console.error(error); }
+        }
+
+        async function updateMarketPrices() {
+            try {
+                const response = await fetch(`${API_URL}/market-data`);
+                const data = await response.json();
+                updatePriceCard('btc', data.BTC);
+                updatePriceCard('eth', data.ETH);
+                updatePriceCard('sol', data.SOL);
+                document.getElementById('btc-dom').textContent = `${data.BTC_DOM.toFixed(1)}%`;
+            } catch (error) { console.error(error); }
+        }
+
+        function updatePriceCard(coin, data) {
+            const price = document.getElementById(`${coin}-price`);
+            const change = document.getElementById(`${coin}-change`);
+            price.textContent = `$${data.price.toLocaleString()}`;
+            change.textContent = `${data.change >= 0 ? '+' : ''}${data.change.toFixed(2)}%`;
+            change.className = data.change >= 0 ? 'positive-change' : 'negative-change';
+        }
+
+        // --- SCANNING ---
+        async function startScan() {
+            if (isScanning) return;
+            isScanning = true;
+            document.getElementById('scan-btn').disabled = true;
+            document.getElementById('scan-btn').classList.add('opacity-50');
+            document.getElementById('stop-btn').disabled = false;
+            document.getElementById('stop-btn').classList.remove('opacity-50');
+            document.getElementById('status-text').textContent = 'Starting scan...';
+            document.getElementById('progress-bar').style.width = '0%';
+
+            const progressInterval = setInterval(async () => {
+                try {
+                    const response = await fetch(`${API_URL}/scan-progress`);
+                    const progress = await response.json();
+                    if (progress.scanning && progress.total > 0) {
+                        const pct = (progress.current / progress.total * 100).toFixed(1);
+                        document.getElementById('progress-bar').style.width = pct + '%';
+                        document.getElementById('progress-text').textContent = `Scanned ${progress.current}/${progress.total} (${pct}%)`;
+                    }
+                } catch (e) {}
+            }, 500);
+
+            try {
+                const response = await fetch(`${API_URL}/scan`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        source: document.getElementById('source-select').value,
+                        min_score: parseInt(document.getElementById('min-score-select').value),
+                        time_filter_enabled: timeFilterEnabled,
+                        backtest_enabled: backtestEnabled,
+                        futures_only: document.getElementById('futures-only').checked,
+                        max_workers: parseInt(document.getElementById('workers-select').value)
+                    })
+                });
+                const data = await response.json();
+                clearInterval(progressInterval);
+                
+                if (data.success) {
+                    allSignals = data.signals;
+                    renderSignals();
+                    document.getElementById('progress-bar').style.width = '100%';
+                    document.getElementById('progress-text').textContent = 'Scan Complete';
+                    document.getElementById('status-text').textContent = `✅ Found ${allSignals.length} signals`;
+                } else {
+                    document.getElementById('status-text').textContent = data.message || 'Scan failed';
+                }
+            } catch (error) {
+                clearInterval(progressInterval);
+                document.getElementById('status-text').textContent = 'Scan error';
+            }
+            
+            isScanning = false;
+            document.getElementById('scan-btn').disabled = false;
+            document.getElementById('scan-btn').classList.remove('opacity-50');
+            document.getElementById('stop-btn').disabled = true;
+            document.getElementById('stop-btn').classList.add('opacity-50');
+        }
+
+        function renderSignals() {
+            const tbody = document.getElementById('signals-tbody');
+            const filtered = allSignals.filter(s => s.direction.toLowerCase() === currentTab && activeFilters.includes(s.trade_type.toLowerCase())).sort((a,b) => b.score - a.score);
+            
+            document.getElementById('signal-count-visible').textContent = filtered.length;
+            document.getElementById('signal-count-total').textContent = allSignals.filter(s => s.direction.toLowerCase() === currentTab).length;
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="11" class="px-4 py-8 text-center text-slate-400">No signals found.</td></tr>';
+                return;
+            }
+
+            // Store full signal data in onclick to pass to modal
+            window.signalDataCache = filtered;
+
+            // Helper to format price based on value
+            const formatPrice = (p) => {
+                if (!p || p === 0) return '$0.00';
+                if (p >= 1000) return '$' + p.toFixed(2);
+                if (p >= 1) return '$' + p.toFixed(4);
+                if (p >= 0.01) return '$' + p.toFixed(5);
+                return '$' + p.toFixed(8);
+            };
+
+            tbody.innerHTML = filtered.map((s, i) => `
+                <tr class="border-b border-slate-800 hover:bg-slate-800/50 cursor-pointer transition-colors" onclick='showTechnicalAnalysis("${s.ticker}", window.signalDataCache[${i}])'>
+                    <td class="px-4 py-3"><div class="rank-badge w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">${i + 1}</div></td>
+                    <td class="px-4 py-3 font-semibold text-white">${s.ticker}</td>
+                    <td class="px-4 py-3 text-white font-mono">${formatPrice(s.price || s.entry)}</td>
+                    <td class="px-4 py-3 font-semibold ${(s.change_pct || 0) >= 0 ? 'text-green-400' : 'text-red-400'}">${(s.change_pct || 0) >= 0 ? '+' : ''}${(s.change_pct || 0).toFixed(2)}%</td>
+                    <td class="px-4 py-3"><div class="inline-block px-3 py-1 rounded-full bg-blue-600/20 text-blue-400 font-semibold">${s.score.toFixed(1)}</div></td>
+                    <td class="px-4 py-3"><div class="inline-block px-2 py-1 rounded bg-slate-700 text-xs font-semibold">${s.trade_type}</div></td>
+                    <td class="px-4 py-3 text-white">${formatPrice(s.entry)}</td>
+                    <td class="px-4 py-3 text-red-400">${formatPrice(s.sl)}</td>
+                    <td class="px-4 py-3 text-green-400">${formatPrice(s.tp1)}</td>
+                    <td class="px-4 py-3 text-cyan-400">${formatPrice(s.tp2)}</td>
+                    <td class="px-4 py-3 text-xs text-slate-400">${s.regime}</td>
+                </tr>
+            `).join('');
+        }
+
+        // --- COMPREHENSIVE DEEP SCAN TA MODAL ---
+        async function showTechnicalAnalysis(ticker, cachedData = null) {
+            if (ticker.includes(':')) ticker = ticker.split(':')[0];
+            
+            const modal = document.getElementById('ta-modal');
+            const content = document.getElementById('ta-modal-content');
+            const headerTicker = document.getElementById('ta-modal-ticker');
+            const headerBadge = document.getElementById('ta-modal-badge');
+            const headerDirection = document.getElementById('ta-modal-direction');
+            const headerEngineScore = document.getElementById('ta-modal-engine-score');
+            const headerTaScore = document.getElementById('ta-modal-ta-score');
+            
+            modal.classList.remove('hidden');
+            headerTicker.textContent = ticker;
+            headerBadge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-slate-800 text-slate-400 animate-pulse';
+            headerBadge.textContent = 'ANALYZING...';
+            headerDirection.textContent = '';
+            headerEngineScore.querySelector('div:last-child').textContent = '--';
+            headerTaScore.querySelector('div:last-child').textContent = '--';
+            
+            content.innerHTML = `
+                <div class="flex flex-col items-center justify-center py-20 space-y-4">
+                    <div class="w-16 h-16 border-4 border-blue-500 border-t-transparent rounded-full animate-spin"></div>
+                    <p class="text-slate-400 animate-pulse">Running Deep Analysis on All Indicators...</p>
+                    <p class="text-xs text-slate-500">Calculating 15+ indicators across 5 timeframes</p>
+                </div>
+            `;
+
+            // Fetch deep analysis
+            let data;
+            try {
+                const response = await fetch(`${API_URL}/deep-analysis/${encodeURIComponent(ticker)}`);
+                const result = await response.json();
+                if (!result.success) throw new Error(result.error);
+                data = result;
+            } catch (error) {
+                content.innerHTML = `<div class="text-center py-12"><div class="text-red-500 text-5xl mb-4">💥</div><h3 class="text-xl font-bold text-white">Analysis Failed</h3><p class="text-slate-400 mt-2">${error.message}</p></div>`;
+                return;
+            }
+
+            const signal = data.signal;
+            const isLong = signal.direction === 'LONG';
+            const exec = data.execution;
+            const tf = data.timeframes;
+            const agg = data.aggregate;
+            const taScore = data.overall_score || 0;
+            const engineScore = signal.score || 0;
+            
+            console.log('TA Modal Scores - Engine:', engineScore, 'TA:', taScore, 'Diff:', Math.abs(engineScore - taScore));
+            
+            // Update header with both scores
+            headerBadge.className = `px-3 py-1 rounded-full text-xs font-bold ${engineScore >= 70 ? 'bg-green-900/50 text-green-400' : (engineScore >= 50 ? 'bg-yellow-900/50 text-yellow-400' : 'bg-red-900/50 text-red-400')}`;
+            headerBadge.textContent = `ENGINE: ${engineScore?.toFixed(0) || 0}`;
+            headerDirection.className = `px-3 py-1 rounded-full text-xs font-bold ${isLong ? 'bg-green-600 text-white' : 'bg-red-600 text-white'}`;
+            headerDirection.textContent = signal.direction;
+            
+            // Engine Score (from table/scanner)
+            headerEngineScore.querySelector('div:last-child').textContent = engineScore?.toFixed(1) || '0';
+            headerEngineScore.querySelector('div:last-child').className = `text-2xl font-bold ${engineScore >= 70 ? 'text-green-400' : (engineScore >= 50 ? 'text-yellow-400' : 'text-red-400')}`;
+            
+            // TA Score (from indicator aggregate)
+            headerTaScore.querySelector('div:last-child').textContent = taScore?.toFixed(1) || '0';
+            headerTaScore.querySelector('div:last-child').className = `text-2xl font-bold ${taScore >= 70 ? 'text-green-400' : (taScore >= 50 ? 'text-yellow-400' : 'text-purple-400')}`;
+
+            // Indicator definitions with explanations
+            const indicators = {
+                ema: {
+                    name: 'EMA Trend',
+                    icon: '📈',
+                    desc: 'Exponential Moving Average',
+                    explain: 'EMAs smooth price data to identify trend direction. When price is above EMA20 > EMA50, the trend is bullish. Traders use EMA crossovers as entry signals.',
+                    lookFor: 'Price above all EMAs = Strong uptrend. EMA9 crossing above EMA20 = Buy signal. Price below all EMAs = Strong downtrend.'
+                },
+                rsi: {
+                    name: 'RSI',
+                    icon: '⚡',
+                    desc: 'Relative Strength Index (0-100)',
+                    explain: 'Measures momentum by comparing recent gains to losses. Values above 70 indicate overbought conditions; below 30 indicates oversold.',
+                    lookFor: 'RSI < 30 with price at support = Potential bounce. RSI > 70 with divergence = Potential reversal. RSI crossing 50 = Trend confirmation.'
+                },
+                macd: {
+                    name: 'MACD',
+                    icon: '📊',
+                    desc: 'Moving Average Convergence Divergence',
+                    explain: 'Shows relationship between two EMAs. The histogram shows momentum strength. Crossovers signal trend changes.',
+                    lookFor: 'MACD line crossing above signal = Bullish. Histogram growing = Momentum increasing. Divergence from price = Potential reversal.'
+                },
+                bb: {
+                    name: 'Bollinger Bands',
+                    icon: '🎯',
+                    desc: 'Volatility bands around moving average',
+                    explain: 'Bands expand during high volatility and contract during low volatility. Price touching bands indicates potential reversal points.',
+                    lookFor: 'Price at lower band + RSI oversold = Buy setup. Squeeze (narrow bands) = Breakout imminent. Price outside bands = Overextended.'
+                },
+                stoch: {
+                    name: 'Stochastic',
+                    icon: '🔄',
+                    desc: 'Momentum oscillator (0-100)',
+                    explain: 'Compares closing price to price range over time. Fast-moving momentum indicator good for timing entries.',
+                    lookFor: '%K crossing %D from below 20 = Buy signal. From above 80 = Sell signal. Divergence from price = Trend weakness.'
+                },
+                adx: {
+                    name: 'ADX',
+                    icon: '💪',
+                    desc: 'Average Directional Index',
+                    explain: 'Measures trend strength regardless of direction. ADX > 25 indicates strong trend; < 20 indicates ranging market.',
+                    lookFor: 'ADX > 25 + DI+ > DI- = Strong uptrend. ADX rising = Trend strengthening. ADX < 20 = Use range strategies.'
+                },
+                obv: {
+                    name: 'OBV',
+                    icon: '📦',
+                    desc: 'On-Balance Volume',
+                    explain: 'Cumulative volume indicator. Rising OBV confirms uptrend; falling OBV confirms downtrend. Divergence warns of reversal.',
+                    lookFor: 'OBV rising with price = Trend confirmed. OBV diverging from price = Warning sign. OBV breakout = Price may follow.'
+                },
+                vwap: {
+                    name: 'VWAP',
+                    icon: '⚖️',
+                    desc: 'Volume Weighted Average Price',
+                    explain: 'Average price weighted by volume. Institutional traders use VWAP as benchmark. Price above = Bullish bias.',
+                    lookFor: 'Price above VWAP = Bullish intraday bias. Bounces off VWAP = Support/Resistance. VWAP cross = Intraday trend change.'
+                },
+                mfi: {
+                    name: 'MFI',
+                    icon: '💰',
+                    desc: 'Money Flow Index (0-100)',
+                    explain: 'Volume-weighted RSI. Measures buying and selling pressure using both price and volume data.',
+                    lookFor: 'MFI < 20 = Heavy selling, potential bottom. MFI > 80 = Heavy buying, potential top. Divergence = Trend exhaustion.'
+                },
+                williams_r: {
+                    name: 'Williams %R',
+                    icon: '📉',
+                    desc: 'Williams Percent Range (-100 to 0)',
+                    explain: 'Fast momentum indicator. Shows where current close is relative to highest high over lookback period.',
+                    lookFor: '%R > -20 = Overbought. %R < -80 = Oversold. Quick crosses through -50 = Momentum shift.'
+                },
+                cci: {
+                    name: 'CCI',
+                    icon: '🌊',
+                    desc: 'Commodity Channel Index',
+                    explain: 'Measures price deviation from statistical mean. Good for identifying cyclical trends and extreme conditions.',
+                    lookFor: 'CCI > 100 = Strong uptrend / Overbought. CCI < -100 = Strong downtrend / Oversold. Zero-line cross = Trend change.'
+                },
+                roc: {
+                    name: 'ROC',
+                    icon: '🚀',
+                    desc: 'Rate of Change',
+                    explain: 'Measures percentage change in price over specified period. Pure momentum indicator.',
+                    lookFor: 'ROC > 0 and rising = Bullish momentum. ROC crossing zero = Trend change. Extreme values = Potential reversal.'
+                },
+                volume: {
+                    name: 'Volume',
+                    icon: '📊',
+                    desc: 'Trading Volume Analysis',
+                    explain: 'Volume confirms price moves. High volume on breakouts = Valid. Low volume rallies = Suspicious.',
+                    lookFor: 'Volume spike + breakout = Confirmed move. Declining volume in trend = Weakening. Volume climax = Potential reversal.'
+                }
+            };
+
+            // Helper function to create gauge
+            const createGauge = (score, size = 60) => {
+                const normalized = Math.max(0, Math.min(100, score));
+                const rotation = (normalized / 100) * 180 - 90;
+                const color = normalized >= 70 ? '#22c55e' : (normalized >= 50 ? '#eab308' : '#ef4444');
+                return `
+                    <div class="relative" style="width: ${size}px; height: ${size/2}px;">
+                        <svg viewBox="0 0 100 50" class="w-full h-full">
+                            <path d="M 5 50 A 45 45 0 0 1 95 50" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+                            <path d="M 5 50 A 45 45 0 0 1 95 50" fill="none" stroke="${color}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${normalized * 1.41} 141" />
+                            <circle cx="50" cy="50" r="4" fill="${color}"/>
+                            <line x1="50" y1="50" x2="50" y2="15" stroke="${color}" stroke-width="2" stroke-linecap="round" transform="rotate(${rotation}, 50, 50)"/>
+                        </svg>
+                        <div class="absolute bottom-0 left-0 right-0 text-center text-xs font-bold" style="color: ${color}">${normalized.toFixed(0)}</div>
+                    </div>
+                `;
+            };
+
+            // Helper for TF cell
+            const tfCell = (tfData, key, subKey = 'value') => {
+                if (!tfData || !tfData[key]) return '<span class="text-slate-600">--</span>';
+                const val = tfData[key][subKey];
+                const status = tfData[key].status || tfData[key].trend || tfData[key].cross || '';
+                const isBull = status.includes('BULL') || status.includes('OVER') && key !== 'rsi' || status.includes('ABOVE');
+                const isBear = status.includes('BEAR') || status.includes('BELOW');
+                const color = isBull ? 'text-green-400' : (isBear ? 'text-red-400' : 'text-slate-400');
+                if (typeof val === 'number') {
+                    return `<span class="${color} font-mono">${val.toFixed(2)}</span>`;
+                }
+                return `<span class="${color}">${val || '--'}</span>`;
+            };
+
+            // Build indicator rows
+            const buildIndicatorSection = (key, ind) => {
+                const aggScore = agg[key] || 50;
+                return `
+                    <div class="border border-slate-700 rounded-xl bg-slate-800/20 overflow-hidden hover:border-slate-600 transition-colors">
+                        <div class="p-4 cursor-pointer" onclick="toggleIndicator('ind-${key}')">
+                            <div class="flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-2xl">${ind.icon}</span>
+                                    <div>
+                                        <div class="font-bold text-white">${ind.name}</div>
+                                        <div class="text-xs text-slate-500">${ind.desc}</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    ${createGauge(aggScore, 50)}
+                                    <svg id="ind-${key}-icon" class="w-5 h-5 text-slate-500 transform transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="ind-${key}-detail" class="hidden border-t border-slate-700">
+                            <div class="bg-blue-900/20 p-4 border-b border-slate-700">
+                                <div class="text-sm text-blue-200 mb-2"><strong>📖 What is it?</strong> ${ind.explain}</div>
+                                <div class="text-sm text-green-200"><strong>🎯 What traders look for:</strong> ${ind.lookFor}</div>
+                            </div>
+                            <div class="p-4">
+                                <div class="text-xs text-slate-500 mb-2 font-semibold">VALUES BY TIMEFRAME</div>
+                                <div class="grid grid-cols-5 gap-2">
+                                    ${['5m', '15m', '1h', '4h', '1d'].map(t => `
+                                        <div class="bg-slate-900 rounded-lg p-3 text-center">
+                                            <div class="text-xs text-slate-500 mb-2">${t}</div>
+                                            ${tf[t] && tf[t][key] ? `
+                                                <div class="space-y-1">
+                                                    ${key === 'ema' ? `
+                                                        <div class="text-xs">EMA9: <span class="text-slate-300">${tf[t].ema.ema9?.toFixed(2) || '--'}</span></div>
+                                                        <div class="text-xs">EMA20: <span class="text-slate-300">${tf[t].ema.ema20?.toFixed(2) || '--'}</span></div>
+                                                        <div class="text-xs font-bold ${tf[t].ema.trend === 'BULLISH' ? 'text-green-400' : (tf[t].ema.trend === 'BEARISH' ? 'text-red-400' : 'text-slate-400')}">${tf[t].ema.trend}</div>
+                                                    ` : key === 'rsi' ? `
+                                                        <div class="text-lg font-bold ${tf[t].rsi.value > 70 ? 'text-red-400' : (tf[t].rsi.value < 30 ? 'text-green-400' : 'text-slate-300')}">${tf[t].rsi.value?.toFixed(1) || '--'}</div>
+                                                        <div class="text-xs ${tf[t].rsi.status === 'OVERBOUGHT' ? 'text-red-400' : (tf[t].rsi.status === 'OVERSOLD' ? 'text-green-400' : 'text-slate-500')}">${tf[t].rsi.status}</div>
+                                                    ` : key === 'macd' ? `
+                                                        <div class="text-xs">Line: <span class="${tf[t].macd.line > 0 ? 'text-green-400' : 'text-red-400'}">${tf[t].macd.line?.toFixed(4) || '--'}</span></div>
+                                                        <div class="text-xs">Hist: <span class="${tf[t].macd.histogram > 0 ? 'text-green-400' : 'text-red-400'}">${tf[t].macd.histogram?.toFixed(4) || '--'}</span></div>
+                                                        <div class="text-xs font-bold ${tf[t].macd.cross === 'BULLISH' ? 'text-green-400' : 'text-red-400'}">${tf[t].macd.cross}</div>
+                                                    ` : key === 'bb' ? `
+                                                        <div class="text-xs">Width: <span class="text-slate-300">${tf[t].bb.width?.toFixed(1) || '--'}%</span></div>
+                                                        <div class="text-xs">%B: <span class="text-slate-300">${tf[t].bb.pct_b?.toFixed(0) || '--'}%</span></div>
+                                                        <div class="text-xs font-bold ${tf[t].bb.status === 'ABOVE' ? 'text-red-400' : (tf[t].bb.status === 'BELOW' ? 'text-green-400' : 'text-slate-400')}">${tf[t].bb.status}</div>
+                                                    ` : key === 'stoch' ? `
+                                                        <div class="text-xs">%K: <span class="text-slate-300">${tf[t].stoch.k?.toFixed(1) || '--'}</span></div>
+                                                        <div class="text-xs">%D: <span class="text-slate-300">${tf[t].stoch.d?.toFixed(1) || '--'}</span></div>
+                                                        <div class="text-xs font-bold ${tf[t].stoch.cross === 'BULLISH' ? 'text-green-400' : 'text-red-400'}">${tf[t].stoch.status}</div>
+                                                    ` : key === 'adx' ? `
+                                                        <div class="text-lg font-bold text-slate-300">${tf[t].adx.value?.toFixed(1) || '--'}</div>
+                                                        <div class="text-xs ${tf[t].adx.direction === 'BULLISH' ? 'text-green-400' : 'text-red-400'}">${tf[t].adx.trend_strength} ${tf[t].adx.direction}</div>
+                                                    ` : key === 'obv' ? `
+                                                        <div class="text-xs font-bold ${tf[t].obv.trend === 'BULLISH' ? 'text-green-400' : 'text-red-400'}">${tf[t].obv.trend}</div>
+                                                    ` : key === 'vwap' ? `
+                                                        <div class="text-xs">$${tf[t].vwap.value?.toFixed(4) || '--'}</div>
+                                                        <div class="text-xs font-bold ${tf[t].vwap.position === 'ABOVE' ? 'text-green-400' : 'text-red-400'}">${tf[t].vwap.position}</div>
+                                                    ` : key === 'mfi' ? `
+                                                        <div class="text-lg font-bold ${tf[t].mfi.value > 80 ? 'text-red-400' : (tf[t].mfi.value < 20 ? 'text-green-400' : 'text-slate-300')}">${tf[t].mfi.value?.toFixed(1) || '--'}</div>
+                                                        <div class="text-xs text-slate-500">${tf[t].mfi.status}</div>
+                                                    ` : key === 'williams_r' ? `
+                                                        <div class="text-lg font-bold ${tf[t].williams_r.value > -20 ? 'text-red-400' : (tf[t].williams_r.value < -80 ? 'text-green-400' : 'text-slate-300')}">${tf[t].williams_r.value?.toFixed(1) || '--'}</div>
+                                                        <div class="text-xs text-slate-500">${tf[t].williams_r.status}</div>
+                                                    ` : key === 'cci' ? `
+                                                        <div class="text-lg font-bold ${tf[t].cci.value > 100 ? 'text-red-400' : (tf[t].cci.value < -100 ? 'text-green-400' : 'text-slate-300')}">${tf[t].cci.value?.toFixed(0) || '--'}</div>
+                                                        <div class="text-xs text-slate-500">${tf[t].cci.status}</div>
+                                                    ` : key === 'roc' ? `
+                                                        <div class="text-lg font-bold ${tf[t].roc.value > 0 ? 'text-green-400' : 'text-red-400'}">${tf[t].roc.value?.toFixed(2) || '--'}%</div>
+                                                        <div class="text-xs text-slate-500">${tf[t].roc.momentum}</div>
+                                                    ` : key === 'volume' ? `
+                                                        <div class="text-xs">Ratio: <span class="${tf[t].volume.ratio > 1.5 ? 'text-green-400' : (tf[t].volume.ratio < 0.5 ? 'text-red-400' : 'text-slate-300')}">${tf[t].volume.ratio?.toFixed(2) || '--'}x</span></div>
+                                                        <div class="text-xs font-bold text-slate-400">${tf[t].volume.status}</div>
+                                                    ` : '--'}
+                                                </div>
+                                            ` : '<span class="text-slate-600">No Data</span>'}
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            };
+
+            // Helper to format price based on value
+            const formatPrice = (p) => {
+                if (!p || p === 0) return '$0.00';
+                if (p >= 1000) return '$' + p.toFixed(2);
+                if (p >= 1) return '$' + p.toFixed(4);
+                if (p >= 0.01) return '$' + p.toFixed(5);
+                return '$' + p.toFixed(8);
+            };
+
+            // Get base symbol for exchange links (e.g., "BTC" from "BTC/USDT")
+            const baseSymbol = ticker.split('/')[0];
+            const pairSymbol = ticker.replace('/', '');
+            const pairDash = ticker.replace('/', '-');
+            const pairUnderscore = ticker.replace('/', '_');
+
+            // Exchange link generators
+            const exchangeLinks = [
+                { name: 'Binance', icon: '🟡', url: `https://www.binance.com/en/futures/${pairSymbol}` },
+                { name: 'TradingView', icon: '📈', url: `https://www.tradingview.com/chart/?symbol=BINANCE:${pairSymbol}.P` },
+                { name: 'OurBit', icon: '🔶', url: `https://www.ourbit.com/en-US/futures/${pairSymbol}` },
+                { name: 'MEXC', icon: '🔵', url: `https://futures.mexc.com/exchange/${pairUnderscore}` },
+                { name: 'Bitget', icon: '🟢', url: `https://www.bitget.com/futures/usdt/${pairSymbol}` },
+                { name: 'KuCoin', icon: '🟣', url: `https://www.kucoin.com/futures/trade/${pairSymbol}M` },
+                { name: 'OKX', icon: '⚫', url: `https://www.okx.com/trade-swap/${baseSymbol.toLowerCase()}-usdt-swap` },
+                { name: 'Bybit', icon: '🟠', url: `https://www.bybit.com/trade/usdt/${pairSymbol}` },
+                { name: 'Kraken', icon: '🟤', url: `https://pro.kraken.com/app/trade/${baseSymbol.toLowerCase()}-usd` },
+                { name: 'Coinbase', icon: '🔷', url: `https://pro.coinbase.com/trade/${pairDash}` },
+                { name: 'CoinGecko', icon: '🦎', url: `https://www.coingecko.com/en/coins/${baseSymbol.toLowerCase()}` }
+            ];
+
+            // Get price data from timeframes
+            const currentPrice = tf['5m']?.price || tf['15m']?.price || tf['1h']?.price || exec.entry || 0;
+            const changePct = tf['1d']?.change_pct || tf['4h']?.change_pct || 0;
+            
+            // Calculate score mismatch warning
+            const scoreDiff = Math.abs(engineScore - taScore);
+            const hasScoreMismatch = scoreDiff > 15;
+            const mismatchWarning = hasScoreMismatch ? `
+                <div class="bg-yellow-900/30 border border-yellow-500/50 rounded-xl p-4 mb-6">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">⚠️</span>
+                        <div>
+                            <div class="text-yellow-400 font-bold">Score Mismatch Warning</div>
+                            <div class="text-yellow-200/80 text-sm">Engine Score (${engineScore.toFixed(1)}) and TA Score (${taScore.toFixed(1)}) differ by ${scoreDiff.toFixed(1)} points. This may indicate conflicting signals - trade with caution.</div>
+                        </div>
+                    </div>
+                </div>
+            ` : '';
+
+            content.innerHTML = `
+                <!-- SCORE MISMATCH WARNING -->
+                ${mismatchWarning}
+                
+                <!-- SCORES & BACKTEST SECTION - TOP -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-6">
+                    <!-- Dual Scores -->
+                    <div class="glass-effect border border-slate-700 rounded-xl p-5">
+                        <h3 class="text-sm font-bold text-slate-400 mb-3">📊 SCORES COMPARISON</h3>
+                        <div class="flex items-center justify-around">
+                            <div class="text-center">
+                                <div class="text-xs text-slate-500 mb-1">ENGINE</div>
+                                <div class="text-3xl font-bold ${engineScore >= 70 ? 'text-green-400' : (engineScore >= 50 ? 'text-yellow-400' : 'text-red-400')}">${engineScore.toFixed(1)}</div>
+                                <div class="text-xs text-slate-500 mt-1">Table Score</div>
+                            </div>
+                            <div class="text-slate-600 text-2xl">vs</div>
+                            <div class="text-center">
+                                <div class="text-xs text-slate-500 mb-1">TA</div>
+                                <div class="text-3xl font-bold ${taScore >= 70 ? 'text-green-400' : (taScore >= 50 ? 'text-yellow-400' : 'text-purple-400')}">${taScore.toFixed(1)}</div>
+                                <div class="text-xs text-slate-500 mt-1">Indicator Avg</div>
+                            </div>
+                        </div>
+                        ${scoreDiff > 10 ? `<div class="mt-3 text-center text-xs ${scoreDiff > 15 ? 'text-yellow-400' : 'text-slate-500'}">Difference: ${scoreDiff.toFixed(1)} pts</div>` : ''}
+                    </div>
+                    
+                    <!-- Backtest Results - PROMINENT -->
+                    <div class="lg:col-span-2 glass-effect border ${signal.backtest?.includes('APPROVED') ? 'border-green-500/50 bg-green-900/10' : (signal.backtest?.includes('FAILED') ? 'border-red-500/50 bg-red-900/10' : 'border-slate-700')} rounded-xl p-5">
+                        <h3 class="text-sm font-bold text-white mb-3 flex items-center justify-between">
+                            <span class="flex items-center gap-2">
+                                <span class="text-xl">${signal.backtest?.includes('APPROVED') ? '✅' : (signal.backtest?.includes('FAILED') ? '❌' : '📜')}</span>
+                                BACKTEST RESULTS
+                            </span>
+                            ${signal.backtest?.includes('DISABLED') ? `<button onclick="runIndividualBacktest('${ticker}', '${signal.direction}')" class="px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 rounded-lg text-xs font-semibold">🧪 Run Backtest</button>` : ''}
+                        </h3>
+                        <div id="backtest-results-${ticker.replace('/', '-')}" class="text-sm ${signal.backtest?.includes('APPROVED') ? 'text-green-300' : (signal.backtest?.includes('FAILED') ? 'text-red-300' : 'text-slate-400')}">
+                            ${signal.backtest || 'No backtest data - click Run to analyze historical performance'}
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- PRICE & EXCHANGE LINKS -->
+                <div class="glass-effect border border-slate-700 rounded-xl p-4 mb-6">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div class="flex items-center gap-6">
+                            <div>
+                                <div class="text-xs text-slate-500">CURRENT PRICE</div>
+                                <div class="text-2xl font-bold text-white">${formatPrice(currentPrice)}</div>
+                            </div>
+                            <div>
+                                <div class="text-xs text-slate-500">24H CHANGE</div>
+                                <div class="text-xl font-bold ${changePct >= 0 ? 'text-green-400' : 'text-red-400'}">${changePct >= 0 ? '+' : ''}${changePct.toFixed(2)}%</div>
+                            </div>
+                        </div>
+                        <div class="flex flex-wrap gap-2">
+                            ${exchangeLinks.map(ex => `
+                                <a href="${ex.url}" target="_blank" rel="noopener" 
+                                   class="px-3 py-2 bg-slate-800 hover:bg-slate-700 border border-slate-600 hover:border-slate-500 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all flex items-center gap-1">
+                                    <span>${ex.icon}</span> ${ex.name}
+                                </a>
+                            `).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TOP SUMMARY ROW -->
+                <div class="grid grid-cols-1 lg:grid-cols-4 gap-4 mb-6">
+                    <div class="lg:col-span-2 glass-effect border border-slate-700 rounded-xl p-5">
+                        <h3 class="text-lg font-bold text-white mb-2 flex items-center gap-2"><span class="text-blue-400">💡</span> AI EXECUTION SUMMARY</h3>
+                        <p class="text-slate-300 leading-relaxed">${data.summary || "Analysis complete."}</p>
+                    </div>
+                    <div class="glass-effect border border-slate-700 rounded-xl p-5">
+                        <div class="text-xs text-slate-500 mb-1">MARKET REGIME</div>
+                        <div class="text-xl font-bold text-white mb-2">${signal.regime}</div>
+                        <div class="text-xs text-slate-500 mb-1">STRUCTURE</div>
+                        <div class="text-sm text-slate-300">${signal.structure || 'N/A'}</div>
+                    </div>
+                    <div class="glass-effect border border-slate-700 rounded-xl p-5">
+                        <div class="text-xs text-slate-500 mb-1">CLASSIFICATION</div>
+                        <div class="text-lg font-bold text-cyan-400 mb-2">${signal.classification?.type || 'SWING'}</div>
+                        <div class="text-xs text-slate-400">${signal.classification?.desc || ''}</div>
+                    </div>
+                </div>
+
+                <!-- SCORE COMPONENTS -->
+                <div class="glass-effect border border-slate-700 rounded-xl p-5 mb-6">
+                    <h3 class="text-lg font-bold text-white mb-4">🧠 SCORE COMPONENTS</h3>
+                    <div class="grid grid-cols-4 md:grid-cols-8 gap-3">
+                        ${Object.entries(signal.components || {}).filter(([k]) => k !== 'Penalties').map(([name, score]) => `
+                            <div class="text-center p-3 bg-slate-800/50 rounded-lg">
+                                <div class="text-xs text-slate-500 mb-2">${name}</div>
+                                ${createGauge(score, 50)}
+                            </div>
+                        `).join('')}
+                    </div>
+                    ${signal.components?.Penalties ? `
+                        <div class="mt-4 p-3 bg-red-900/20 border border-red-500/30 rounded-lg">
+                            <div class="text-xs text-red-400 font-bold mb-2">⚠️ PENALTIES APPLIED</div>
+                            <div class="flex flex-wrap gap-2">
+                                ${Object.entries(signal.components.Penalties).map(([k, v]) => `
+                                    <span class="px-2 py-1 bg-red-900/30 text-red-400 rounded text-xs">${k}: ${v}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+
+                <!-- MAIN CONTENT GRID -->
+                <div class="grid grid-cols-1 xl:grid-cols-4 gap-6">
+                    <!-- INDICATORS SECTION (3 cols) -->
+                    <div class="xl:col-span-3 space-y-4">
+                        <h3 class="text-lg font-bold text-white flex items-center gap-2">📊 TECHNICAL INDICATORS <span class="text-xs text-slate-500 font-normal">(Click to expand)</span></h3>
+                        
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            ${Object.entries(indicators).map(([key, ind]) => buildIndicatorSection(key, ind)).join('')}
+                        </div>
+                    </div>
+
+                    <!-- EXECUTION PANEL (1 col) -->
+                    <div class="space-y-4">
+                        <div class="${isLong ? 'bg-green-500/10 border-green-500/30' : 'bg-red-500/10 border-red-500/30'} border rounded-xl p-5">
+                            <h3 class="text-lg font-bold ${isLong ? 'text-green-400' : 'text-red-400'} mb-4">⚡ EXECUTION PLAN</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between border-b border-white/10 pb-2">
+                                    <span class="text-slate-400">Entry</span>
+                                    <span class="text-xl font-bold text-white">$${exec.entry?.toFixed(4) || 0}</span>
+                                </div>
+                                <div class="flex justify-between border-b border-white/10 pb-2">
+                                    <span class="text-slate-400">Stop Loss</span>
+                                    <div class="text-right">
+                                        <div class="text-xl font-bold text-red-400">$${exec.sl?.toFixed(4) || 0}</div>
+                                        <div class="text-xs text-red-400/70">Risk: -$${exec.risk?.toFixed(2) || '100.00'}</div>
+                                    </div>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-slate-400">Size</span>
+                                    <div class="text-right">
+                                        <div class="font-bold text-white">${exec.qty?.toFixed(4) || 0}</div>
+                                        <div class="text-xs text-slate-400">Lev: ${exec.leverage || 5}x</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-800/30 border border-slate-700/50 rounded-xl p-5">
+                            <h3 class="text-lg font-bold text-green-400 mb-4">🎯 TARGETS</h3>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-semibold py-1 px-2 rounded-full text-green-600 bg-green-900/50">TP1</span>
+                                    <span class="font-bold text-green-400">$${exec.tp1?.toFixed(4) || 0}</span>
+                                </div>
+                                <div class="flex justify-between items-center">
+                                    <span class="text-xs font-semibold py-1 px-2 rounded-full text-cyan-600 bg-cyan-900/50">TP2</span>
+                                    <span class="font-bold text-cyan-400">$${exec.tp2?.toFixed(4) || 0}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SUPPORT/RESISTANCE LEVELS -->
+                        <div class="bg-slate-800/30 border border-slate-700/50 rounded-xl p-5">
+                            <h3 class="text-lg font-bold text-white mb-3">📍 SUPPORT & RESISTANCE</h3>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center p-2 bg-red-900/20 border border-red-500/30 rounded">
+                                    <span class="text-red-400 text-sm font-semibold">🔴 Resistance</span>
+                                    <span class="text-white font-mono">${formatPrice(signal.sr_levels?.resistance || 0)}</span>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-slate-700/30 rounded">
+                                    <span class="text-slate-400 text-sm">Current</span>
+                                    <span class="text-white font-mono font-bold">${formatPrice(currentPrice)}</span>
+                                </div>
+                                <div class="flex justify-between items-center p-2 bg-green-900/20 border border-green-500/30 rounded">
+                                    <span class="text-green-400 text-sm font-semibold">🟢 Support</span>
+                                    <span class="text-white font-mono">${formatPrice(signal.sr_levels?.support || 0)}</span>
+                                </div>
+                                <div class="text-xs text-slate-500 mt-2">${signal.sr_levels?.status || signal.geo || 'N/A'}</div>
+                            </div>
+                        </div>
+
+                        <!-- FIBONACCI LEVELS -->
+                        <div class="bg-slate-800/30 border border-slate-700/50 rounded-xl p-5">
+                            <h3 class="text-lg font-bold text-amber-400 mb-3">📐 FIBONACCI LEVELS</h3>
+                            <div class="space-y-1 text-xs">
+                                ${signal.fib_levels ? `
+                                    <div class="flex justify-between"><span class="text-slate-500">0.0% (High)</span><span class="text-white font-mono">${formatPrice(signal.fib_levels['0.0'] || signal.fib_levels.high)}</span></div>
+                                    <div class="flex justify-between"><span class="text-amber-400">23.6%</span><span class="text-white font-mono">${formatPrice(signal.fib_levels['0.236'])}</span></div>
+                                    <div class="flex justify-between"><span class="text-amber-400">38.2%</span><span class="text-white font-mono">${formatPrice(signal.fib_levels['0.382'])}</span></div>
+                                    <div class="flex justify-between"><span class="text-amber-500 font-bold">50.0%</span><span class="text-white font-mono font-bold">${formatPrice(signal.fib_levels['0.5'])}</span></div>
+                                    <div class="flex justify-between"><span class="text-amber-400">61.8%</span><span class="text-white font-mono">${formatPrice(signal.fib_levels['0.618'])}</span></div>
+                                    <div class="flex justify-between"><span class="text-amber-400">78.6%</span><span class="text-white font-mono">${formatPrice(signal.fib_levels['0.786'])}</span></div>
+                                    <div class="flex justify-between"><span class="text-slate-500">100% (Low)</span><span class="text-white font-mono">${formatPrice(signal.fib_levels['1.0'] || signal.fib_levels.low)}</span></div>
+                                    <div class="border-t border-slate-600 my-2"></div>
+                                    <div class="flex justify-between"><span class="text-cyan-400">127.2% Ext</span><span class="text-cyan-400 font-mono">${formatPrice(signal.fib_levels['1.272'])}</span></div>
+                                    <div class="flex justify-between"><span class="text-cyan-400">161.8% Ext</span><span class="text-cyan-400 font-mono">${formatPrice(signal.fib_levels['1.618'])}</span></div>
+                                ` : '<div class="text-slate-500">No Fibonacci data</div>'}
+                            </div>
+                        </div>
+
+                        <!-- SENTIMENT & ORDER BOOK -->
+                        <div class="bg-slate-800/30 border border-slate-700/50 rounded-xl p-5">
+                            <h3 class="text-lg font-bold text-white mb-3">📊 MARKET DATA</h3>
+                            <div class="space-y-3 text-sm">
+                                <div>
+                                    <div class="text-xs text-slate-500 mb-1">VADER SENTIMENT</div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="${(signal.sentiment?.score || 0) > 0.2 ? 'text-green-400' : ((signal.sentiment?.score || 0) < -0.2 ? 'text-red-400' : 'text-slate-400')} font-bold text-lg">
+                                            ${((signal.sentiment?.score || 0) * 100).toFixed(1)}
+                                        </span>
+                                        <span class="text-slate-400">${signal.sentiment?.status || 'N/A'}</span>
+                                    </div>
+                                    ${signal.sentiment?.headline ? `<div class="text-xs text-slate-500 mt-1 italic">"${signal.sentiment.headline.substring(0, 60)}..."</div>` : ''}
+                                </div>
+                                
+                                <div class="border-t border-slate-700 pt-3">
+                                    <div class="text-xs text-slate-500 mb-1">ORDER BOOK</div>
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="${signal.ob?.status?.includes('BUY') ? 'text-green-400' : (signal.ob?.status?.includes('SELL') ? 'text-red-400' : 'text-slate-400')} font-bold">
+                                            ${signal.ob?.status || 'N/A'}
+                                        </span>
+                                        <span class="text-slate-500">(${((signal.ob?.ratio || 0.5) * 100).toFixed(0)}% bids)</span>
+                                    </div>
+                                    ${signal.ob?.walls?.buy_walls?.length > 0 ? `
+                                        <div class="text-xs text-green-400 mb-1">Buy Walls:</div>
+                                        ${signal.ob.walls.buy_walls.slice(0, 2).map(w => `
+                                            <div class="text-xs flex justify-between text-green-300/70">
+                                                <span>${formatPrice(w.price)}</span>
+                                                <span>${w.strength?.toFixed(1) || '?'}x avg</span>
+                                            </div>
+                                        `).join('')}
+                                    ` : ''}
+                                    ${signal.ob?.walls?.sell_walls?.length > 0 ? `
+                                        <div class="text-xs text-red-400 mb-1 mt-2">Sell Walls:</div>
+                                        ${signal.ob.walls.sell_walls.slice(0, 2).map(w => `
+                                            <div class="text-xs flex justify-between text-red-300/70">
+                                                <span>${formatPrice(w.price)}</span>
+                                                <span>${w.strength?.toFixed(1) || '?'}x avg</span>
+                                            </div>
+                                        `).join('')}
+                                    ` : ''}
+                                </div>
+
+                                <div class="border-t border-slate-700 pt-3">
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-400">Alpha</span>
+                                        <span class="text-white">${signal.alpha?.status || 'N/A'}</span>
+                                    </div>
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-400">Volume Profile</span>
+                                        <span class="text-white">${signal.vol_profile?.status || 'N/A'}</span>
+                                    </div>
+                                    ${data.funding_rate !== null && data.funding_rate !== undefined ? `
+                                    <div class="flex justify-between">
+                                        <span class="text-slate-400">Funding Rate</span>
+                                        <span class="${data.funding_rate > 0 ? 'text-green-400' : 'text-red-400'}">${(data.funding_rate * 100).toFixed(4)}%</span>
+                                    </div>
+                                    ` : ''}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        window.toggleIndicator = function(id) {
+            const detail = document.getElementById(id + '-detail');
+            const icon = document.getElementById(id + '-icon');
+            if(detail.classList.contains('hidden')) { detail.classList.remove('hidden'); icon.classList.add('rotate-180'); }
+            else { detail.classList.add('hidden'); icon.classList.remove('rotate-180'); }
+        };
+        window.toggleInfo = function(id) { document.getElementById(id).classList.toggle('hidden'); };
+        function closeTAModal() { document.getElementById('ta-modal').classList.add('hidden'); }
+        
+        // --- OTHER FUNCTIONS ---
+        function switchTab(tab) { currentTab = tab; renderSignals(); document.getElementById(tab==='long'?'tab-long':'tab-short').className = `flex-1 py-3 rounded-xl font-semibold transition-all text-white shadow-lg ${tab==='long'?'bg-gradient-to-r from-green-600 to-emerald-600 shadow-green-900/50':'bg-gradient-to-r from-red-600 to-rose-600 shadow-red-900/50'}`; document.getElementById(tab==='long'?'tab-short':'tab-long').className = 'flex-1 py-3 rounded-xl font-semibold transition-all bg-slate-800 text-slate-400 hover:bg-slate-700'; }
+        function toggleFilter(type) { activeFilters.includes(type) ? activeFilters.splice(activeFilters.indexOf(type),1) : activeFilters.push(type); renderSignals(); document.getElementById(`filter-${type}`).classList.toggle('filter-active'); }
+        function selectAllFilters() { activeFilters = ['scalp','day','swing']; ['scalp','day','swing'].forEach(t=>document.getElementById(`filter-${t}`).classList.add('filter-active')); renderSignals(); }
+        async function searchToken() { const s = document.getElementById('token-search-input').value; if(s) showTechnicalAnalysis(s); }
+        async function openJournal() { document.getElementById('journal-modal').classList.remove('hidden'); const r = await fetch(`${API_URL}/journal/performance`); const d = await r.json(); document.getElementById('journal-content').innerHTML = `<div class="grid grid-cols-3 gap-4 text-center"><div class="p-4 bg-slate-800 rounded">Trades: ${d.total_trades}</div><div class="p-4 bg-slate-800 rounded text-green-400">Win Rate: ${(d.win_rate*100).toFixed(1)}%</div><div class="p-4 bg-slate-800 rounded text-blue-400">P&L: $${d.total_pnl.toFixed(2)}</div></div>`; }
+        function closeJournal() { document.getElementById('journal-modal').classList.add('hidden'); }
+        function showMarketMenu(e, t) { showTechnicalAnalysis(t); }
+        
+        // --- INDIVIDUAL BACKTEST ---
+        async function runIndividualBacktest(ticker, direction) {
+            const containerId = `backtest-results-${ticker.replace('/', '-')}`;
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            
+            // Show loading state
+            container.innerHTML = `
+                <div class="col-span-3 text-center p-4">
+                    <div class="w-8 h-8 border-2 border-purple-500 border-t-transparent rounded-full animate-spin mx-auto mb-2"></div>
+                    <p class="text-slate-400 text-sm">Running backtest...</p>
+                </div>
+            `;
+            
+            try {
+                const response = await fetch(`${API_URL}/backtest/${encodeURIComponent(ticker)}`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ direction: direction || 'LONG' })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    const bt = data.backtest;
+                    const isApproved = bt.status === 'APPROVED';
+                    container.innerHTML = `
+                        <div class="text-center p-2 bg-slate-900 rounded-lg">
+                            <div class="text-xs text-slate-500">Result</div>
+                            <div class="${isApproved ? 'text-green-400' : 'text-orange-400'} font-bold">${isApproved ? '✅ APPROVED' : '⚠️ FAILED'}</div>
+                        </div>
+                        <div class="text-center p-2 bg-slate-900 rounded-lg">
+                            <div class="text-xs text-slate-500">Win Rate</div>
+                            <div class="text-white font-bold">${bt.metrics.win_rate}%</div>
+                        </div>
+                        <div class="text-center p-2 bg-slate-900 rounded-lg">
+                            <div class="text-xs text-slate-500">Profit Factor</div>
+                            <div class="text-blue-400 font-bold">${bt.metrics.profit_factor}</div>
+                        </div>
+                        <div class="text-center p-2 bg-slate-900 rounded-lg">
+                            <div class="text-xs text-slate-500">Sharpe</div>
+                            <div class="text-white font-bold">${bt.metrics.sharpe_ratio}</div>
+                        </div>
+                        <div class="text-center p-2 bg-slate-900 rounded-lg">
+                            <div class="text-xs text-slate-500">Max DD</div>
+                            <div class="text-red-400 font-bold">${bt.metrics.max_drawdown_pct}%</div>
+                        </div>
+                        <div class="text-center p-2 bg-slate-900 rounded-lg">
+                            <div class="text-xs text-slate-500">Trades</div>
+                            <div class="text-white font-bold">${bt.metrics.total_trades}</div>
+                        </div>
+                    `;
+                    if (bt.fail_reason) {
+                        container.innerHTML += `<div class="col-span-3 text-xs text-orange-400 mt-2">⚠️ ${bt.fail_reason}</div>`;
+                    }
+                } else {
+                    container.innerHTML = `<div class="col-span-3 text-center p-4 text-red-400">❌ ${data.error || 'Backtest failed'}</div>`;
+                }
+            } catch (error) {
+                container.innerHTML = `<div class="col-span-3 text-center p-4 text-red-400">❌ Error: ${error.message}</div>`;
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,140 @@
+================================================================================
+                              COPYRIGHT NOTICE
+================================================================================
+
+                         MTF SCANNER VERSION 5.0
+                    Multi-Timeframe Cryptocurrency Scanner
+
+================================================================================
+
+Copyright (c) 2025 MTF Scanner
+
+All Rights Reserved.
+
+================================================================================
+                            PROTECTED WORKS
+================================================================================
+
+This copyright notice applies to all components of the MTF Scanner software, 
+including but not limited to:
+
+SOURCE CODE
+-----------
+* scanner_server_v5.py
+* mtf_scanner_v5.html
+* mtf_engine_v4.py
+* mtf_engine_v4_robust.py
+* advanced_backtesting.py
+* time_filter.py
+* models/__init__.py
+* models/base_model.py
+* models/external_models.py
+* models/mtf_engine_model.py
+* models/registry.py
+* models/user_preset_model.py
+
+DOCUMENTATION
+-------------
+* README.md
+* USER_GUIDE.md
+* QUICK_REFERENCE.md
+
+CONFIGURATION
+-------------
+* requirements.txt
+* install.bat
+* install.sh
+* start_mtf.bat
+* start_mtf.sh
+* stop_mtf.sh
+
+VISUAL ASSETS
+-------------
+* User interface design
+* Color schemes and themes
+* Icons and graphics
+* Logo and branding
+
+================================================================================
+                           LEGAL PROTECTION
+================================================================================
+
+This software is protected by:
+
+* Copyright laws of the United States
+* International copyright treaties
+* Berne Convention for the Protection of Literary and Artistic Works
+* Universal Copyright Convention
+* Trade secret laws
+* Other applicable intellectual property laws
+
+================================================================================
+                         RESERVATION OF RIGHTS
+================================================================================
+
+All rights not expressly granted in the LICENSE agreement are reserved by 
+MTF Scanner.
+
+No part of this software may be:
+* Reproduced
+* Distributed
+* Transmitted
+* Displayed
+* Published
+* Modified
+* Adapted
+* Translated
+* Reverse engineered
+* Decompiled
+* Disassembled
+
+Without the prior written permission of MTF Scanner.
+
+================================================================================
+                           TRADEMARK NOTICE
+================================================================================
+
+"MTF Scanner" and the MTF Scanner logo are trademarks of MTF Scanner.
+
+Unauthorized use of these trademarks is strictly prohibited.
+
+================================================================================
+                           PATENT NOTICE
+================================================================================
+
+The methods, algorithms, and techniques implemented in this software may be 
+subject to patent protection. Use of this software does not grant any rights 
+to any patents that may cover the software or its methods.
+
+================================================================================
+                            THIRD-PARTY
+================================================================================
+
+This software uses third-party open-source libraries, each subject to their 
+respective licenses. These include:
+
+* Flask - BSD License
+* pandas - BSD License  
+* numpy - BSD License
+* ccxt - MIT License
+* vaderSentiment - MIT License
+* scipy - BSD License
+* feedparser - BSD License
+
+Full license texts for third-party components are available in their 
+respective repositories.
+
+================================================================================
+                              CONTACT
+================================================================================
+
+For licensing inquiries, permissions, or copyright-related questions, 
+please contact the copyright holder.
+
+================================================================================
+
+                   (c) 2025 MTF Scanner. All Rights Reserved.
+
+           Unauthorized reproduction or distribution is prohibited.
+
+================================================================================

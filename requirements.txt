@@ -1,0 +1,60 @@
+# MTF Crypto Scanner v5.0 - Requirements
+# Install with: pip install -r requirements.txt
+
+# ===========================================
+# CORE DEPENDENCIES (Required)
+# ===========================================
+
+# Web Framework
+flask>=2.0.0
+flask-cors>=3.0.0
+werkzeug>=2.0.0
+
+# Exchange Connectivity
+ccxt>=4.0.0
+
+# Data Analysis
+pandas>=1.5.0
+numpy>=1.21.0
+scipy>=1.9.0
+
+# HTTP Requests
+requests>=2.28.0
+urllib3>=1.26.0
+
+# ===========================================
+# ANALYSIS DEPENDENCIES
+# ===========================================
+
+# Technical Analysis
+ta>=0.10.0
+
+# Sentiment Analysis
+vaderSentiment>=3.3.0
+
+# RSS Feed Parsing (for news sentiment)
+feedparser>=6.0.0
+
+# ===========================================
+# OPTIONAL DEPENDENCIES
+# ===========================================
+
+# Console Colors
+termcolor>=2.0.0
+colorama>=0.4.0
+
+# Date/Time handling
+python-dateutil>=2.8.0
+
+# For async operations
+aiohttp>=3.8.0
+
+# Environment variable management
+python-dotenv>=0.20.0
+
+# ===========================================
+# NOTES
+# ===========================================
+# Python 3.8+ required
+# For Windows desktop shortcuts: pip install pywin32
+# For faster installs: pip install --upgrade pip
